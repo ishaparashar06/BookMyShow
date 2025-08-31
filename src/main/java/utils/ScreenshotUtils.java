@@ -1,0 +1,25 @@
+package utils;
+
+import base.DriverSetup;
+import constants.FrameworkConstants;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+import java.io.File;
+import java.io.IOException;
+
+public class ScreenshotUtils {
+    public static String captureScreenshot(String testName) {
+        WebDriver driver = DriverSetup.getDriver();
+        File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+        String path = FrameworkConstants.SCREENSHOT_PATH + testName + "_" + System.currentTimeMillis() + ".png";
+        try {
+            FileUtils.copyFile(src, new File(path));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return path;
+    }
+}
